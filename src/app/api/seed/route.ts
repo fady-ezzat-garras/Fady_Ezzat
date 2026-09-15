@@ -1,11 +1,11 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { seedPortfolioData } from "@/lib/portfolio-data";
 import {
   getSupabaseConfigStatus,
   isSupabaseConfigured,
 } from "@/lib/supabase/admin";
 
-async function runSeed() {
+async function runSeed(request: NextRequest) {
   if (!isSupabaseConfigured()) {
     return NextResponse.json(
       {
@@ -18,7 +18,10 @@ async function runSeed() {
   }
 
   try {
-    const result = await seedPortfolioData();
+    const force =
+      request.nextUrl.searchParams.get("force") === "1" ||
+      request.nextUrl.searchParams.get("force") === "true";
+    const result = await seedPortfolioData({ force });
     return NextResponse.json(result);
   } catch (error) {
     return NextResponse.json(
@@ -28,10 +31,10 @@ async function runSeed() {
   }
 }
 
-export async function GET() {
-  return runSeed();
+export async function GET(request: NextRequest) {
+  return runSeed(request);
 }
 
-export async function POST() {
-  return runSeed();
+export async function POST(request: NextRequest) {
+  return runSeed(request);
 }

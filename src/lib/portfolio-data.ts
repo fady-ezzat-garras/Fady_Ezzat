@@ -124,18 +124,29 @@ export async function getPortfolioData(): Promise<PortfolioData> {
   }
 }
 
-export async function seedPortfolioData() {
+export async function seedPortfolioData(options?: { force?: boolean }) {
   const supabase = createAdminClient();
+  const force = Boolean(options?.force);
 
   const { data: existing } = await supabase
     .from("profile")
-    .select("id")
+    .select("id, gallery_urls, cv_url, profile_image_url")
     .eq("id", 1)
     .maybeSingle();
 
-  if (existing) return { seeded: false, message: "Data already exists" };
+  if (existing && !force) {
+    return { seeded: false, message: "Data already exists" };
+  }
 
-  await supabase.from("profile").insert({
+  const existingRow = existing as
+    | {
+        gallery_urls: string[] | null;
+        cv_url: string | null;
+        profile_image_url: string | null;
+      }
+    | null;
+
+  const profilePayload = {
     id: 1,
     full_name: staticProfile.fullName,
     title: staticProfile.title,
@@ -148,10 +159,31 @@ export async function seedPortfolioData() {
     linkedin: staticProfile.linkedin,
     github: staticProfile.github,
     whatsapp: staticProfile.whatsapp,
-    profile_image_url: "/profile.jpeg",
-  });
+    education: staticProfile.education,
+    profile_image_url:
+      existingRow?.profile_image_url ??
+      staticProfile.galleryUrls[0] ??
+      "/profile.jpeg",
+    gallery_urls:
+      existingRow?.gallery_urls?.length
+        ? existingRow.gallery_urls
+        : staticProfile.galleryUrls,
+    cv_url: existingRow?.cv_url ?? staticProfile.cvUrl ?? null,
+    updated_at: new Date().toISOString(),
+  };
 
-  await supabase.from("experience").insert(
+  const { error: profileError } = await supabase
+    .from("profile")
+    .upsert(profilePayload, { onConflict: "id" });
+  if (profileError) throw new Error(profileError.message);
+
+  if (force) {
+    await supabase.from("experience").delete().neq("id", "00000000-0000-0000-0000-000000000000");
+    await supabase.from("projects").delete().neq("id", "00000000-0000-0000-0000-000000000000");
+    await supabase.from("skill_groups").delete().neq("id", "00000000-0000-0000-0000-000000000000");
+  }
+
+  const { error: experienceError } = await supabase.from("experience").insert(
     staticExperience.map((item, index) => ({
       company: item.company,
       role: item.role,
@@ -162,8 +194,9 @@ export async function seedPortfolioData() {
       sort_order: index,
     })),
   );
+  if (experienceError) throw new Error(experienceError.message);
 
-  await supabase.from("projects").insert(
+  const { error: projectsError } = await supabase.from("projects").insert(
     staticProjects.map((item, index) => ({
       title: item.title,
       period: item.period,
@@ -173,14 +206,22 @@ export async function seedPortfolioData() {
       sort_order: index,
     })),
   );
+  if (projectsError) throw new Error(projectsError.message);
 
-  await supabase.from("skill_groups").insert(
+  const { error: skillsError } = await supabase.from("skill_groups").insert(
     staticSkillGroups.map((item, index) => ({
       title: item.title,
       items: item.items,
       sort_order: index,
     })),
   );
+  if (skillsError) throw new Error(skillsError.message);
 
-  return { seeded: true, message: "Portfolio data seeded successfully" };
+  return {
+    seeded: true,
+    forced: force,
+    message: force
+      ? "Portfolio data replaced from CV source"
+      : "Portfolio data seeded successfully",
+  };
 }
