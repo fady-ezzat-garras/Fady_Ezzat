@@ -1,6 +1,29 @@
 import { NextResponse } from "next/server";
 import { getPortfolioData } from "@/lib/portfolio-data";
 
+function sanitizeFilename(name: string) {
+  return name
+    .trim()
+    .replace(/[^\w.\-()+ ]+/g, "_")
+    .replace(/\s+/g, "_")
+    .replace(/_+/g, "_");
+}
+
+function filenameFromCvUrl(cvUrl: string, fallbackName: string) {
+  try {
+    const pathname = new URL(cvUrl).pathname;
+    const raw = decodeURIComponent(pathname.split("/").pop() || "");
+    if (raw.toLowerCase().endsWith(".pdf") && raw.length > 4) {
+      return sanitizeFilename(raw);
+    }
+  } catch {
+    // ignore invalid URLs and use fallback
+  }
+
+  const base = sanitizeFilename(fallbackName || "CV") || "CV";
+  return base.toLowerCase().endsWith(".pdf") ? base : `${base}.pdf`;
+}
+
 export async function GET() {
   const data = await getPortfolioData();
   const cvUrl = data.profile.cvUrl?.trim();
@@ -17,12 +40,15 @@ export async function GET() {
 
     const bytes = await response.arrayBuffer();
     const contentType = response.headers.get("content-type") || "application/pdf";
+    const filename = filenameFromCvUrl(
+      cvUrl,
+      data.profile.fullName || data.profile.name || "CV",
+    );
 
     return new NextResponse(bytes, {
       headers: {
         "Content-Type": contentType,
-        "Content-Disposition":
-          'attachment; filename="Mohamed_Diab_Full_Stack_Developer.pdf"',
+        "Content-Disposition": `attachment; filename="${filename}"`,
         "Cache-Control": "public, max-age=3600",
       },
     });

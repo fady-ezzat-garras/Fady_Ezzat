@@ -27,7 +27,15 @@ export function CvUpload({
     setError("");
     setSavedMsg("");
     const supabase = createClient();
-    const path = `cv/mohamed-diab-cv.pdf`;
+    const safeName = file.name
+      .trim()
+      .replace(/[^\w.\-()+ ]+/g, "_")
+      .replace(/\s+/g, "_")
+      .replace(/_+/g, "_");
+    const filename = safeName.toLowerCase().endsWith(".pdf")
+      ? safeName
+      : `${safeName || "cv"}.pdf`;
+    const path = `cv/${filename}`;
 
     const { error: uploadError } = await supabase.storage
       .from("portfolio")
