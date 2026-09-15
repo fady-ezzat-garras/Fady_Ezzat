@@ -48,7 +48,7 @@ export function Hero({ profile }: { profile: ProfileData }) {
             </a>
             {profile.cvUrl ? (
               <a
-                href="/api/cv"
+                href={`/api/cv?v=${encodeURIComponent(profile.cvUrl.split("v=").pop() || "1")}`}
                 className="inline-flex items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--surface)] px-5 py-3 text-[0.95rem] font-semibold tracking-[-0.01em] text-navy transition hover:border-accent/40"
               >
                 Download CV

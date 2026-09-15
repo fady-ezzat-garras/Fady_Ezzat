@@ -11,7 +11,13 @@ export function Contact({ profile }: { profile: ProfileData }) {
     { label: "LinkedIn", href: profile.linkedin, value: "linkedin.com/in/mohamed-ali-amen" },
     { label: "GitHub", href: profile.github, value: "github.com/MohamedAliAmean" },
     ...(profile.cvUrl
-      ? [{ label: "CV", href: "/api/cv", value: "Download resume (PDF)" }]
+      ? [
+          {
+            label: "CV",
+            href: `/api/cv?v=${encodeURIComponent(profile.cvUrl.split("v=").pop() || "1")}`,
+            value: "Download resume (PDF)",
+          },
+        ]
       : []),
   ];
 
