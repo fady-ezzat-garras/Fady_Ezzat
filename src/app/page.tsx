@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { About } from "@/components/About";
 import { AnimatedBackground } from "@/components/AnimatedBackground";
 import { Contact } from "@/components/Contact";
@@ -12,6 +13,30 @@ import { VisitTracker } from "@/components/VisitTracker";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 import { getPortfolioData } from "@/lib/portfolio-data";
 
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const data = await getPortfolioData();
+  const name = data.profile.fullName || data.profile.name || "Portfolio";
+  const title = data.profile.title
+    ? `${name} | ${data.profile.title}`
+    : name;
+  const description =
+    data.profile.shortPitch ||
+    data.profile.summary ||
+    `${name} portfolio`;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: "website",
+    },
+  };
+}
+
 export default async function Home() {
   const data = await getPortfolioData();
 
@@ -20,7 +45,7 @@ export default async function Home() {
       <VisitTracker />
       <SectionTimeTracker />
       <AnimatedBackground />
-      <Header />
+      <Header profile={data.profile} />
       <main>
         <Hero profile={data.profile} />
         <About profile={data.profile} />
@@ -29,7 +54,7 @@ export default async function Home() {
         <Skills groups={data.skillGroups} />
         <Contact profile={data.profile} />
       </main>
-      <Footer />
+      <Footer profile={data.profile} />
       <ChatWidget />
     </>
   );

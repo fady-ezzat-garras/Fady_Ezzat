@@ -3,23 +3,47 @@
 import { Reveal, SectionHeading } from "@/components/Reveal";
 import type { ProfileData } from "@/lib/types";
 
+function displayUrl(url: string) {
+  return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+}
+
 export function Contact({ profile }: { profile: ProfileData }) {
   const links = [
-    { label: "Email", href: `mailto:${profile.email}`, value: profile.email },
-    { label: "Phone", href: profile.phoneHref, value: profile.phone },
-    { label: "WhatsApp", href: profile.whatsapp, value: "Message on WhatsApp" },
-    { label: "LinkedIn", href: profile.linkedin, value: "linkedin.com/in/mohamed-ali-amen" },
-    { label: "GitHub", href: profile.github, value: "github.com/MohamedAliAmean" },
-    ...(profile.cvUrl
-      ? [
-          {
-            label: "CV",
-            href: `/api/cv?v=${encodeURIComponent(profile.cvUrl.split("v=").pop() || "1")}`,
-            value: "Download resume (PDF)",
-          },
-        ]
-      : []),
-  ];
+    profile.email
+      ? { label: "Email", href: `mailto:${profile.email}`, value: profile.email }
+      : null,
+    profile.phone
+      ? { label: "Phone", href: profile.phoneHref, value: profile.phone }
+      : null,
+    profile.whatsapp
+      ? {
+          label: "WhatsApp",
+          href: profile.whatsapp,
+          value: "Message on WhatsApp",
+        }
+      : null,
+    profile.linkedin
+      ? {
+          label: "LinkedIn",
+          href: profile.linkedin,
+          value: displayUrl(profile.linkedin),
+        }
+      : null,
+    profile.github
+      ? {
+          label: "GitHub",
+          href: profile.github,
+          value: displayUrl(profile.github),
+        }
+      : null,
+    profile.cvUrl
+      ? {
+          label: "CV",
+          href: `/api/cv?v=${encodeURIComponent(profile.cvUrl.split("v=").pop() || "1")}`,
+          value: "Download resume (PDF)",
+        }
+      : null,
+  ].filter((item): item is NonNullable<typeof item> => Boolean(item));
 
   return (
     <section id="contact" className="section-pad py-20 md:py-28">

@@ -16,15 +16,8 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Mohamed Diab | Full Stack Developer",
-  description:
-    "Portfolio of Mohamed Ali Amen Diab — Full Stack Developer specializing in Laravel, Node.js, and Angular. Production experience across marketplaces, CRM, and event platforms.",
-  openGraph: {
-    title: "Mohamed Diab | Full Stack Developer",
-    description:
-      "Laravel · Node.js · Angular — production full stack work across marketplaces, CRM, and event platforms.",
-    type: "website",
-  },
+  title: "Portfolio",
+  description: "Personal portfolio website.",
 };
 
 const themeInitScript = `

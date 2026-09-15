@@ -44,7 +44,7 @@ export async function updateProfile(formData: FormData) {
   const { error } = await supabase.from("profile").upsert(payload, { onConflict: "id" });
 
   if (error) throw new Error(error.message);
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   revalidatePath("/admin/profile");
 }
 
@@ -96,7 +96,7 @@ export async function saveProfileMedia(input: {
     if (error) throw new Error(error.message);
   }
 
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   revalidatePath("/admin/profile");
   return { ok: true as const };
 }
@@ -128,7 +128,7 @@ export async function saveExperience(formData: FormData) {
     if (error) throw new Error(error.message);
   }
 
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   revalidatePath("/admin/experience");
 }
 
@@ -137,7 +137,7 @@ export async function deleteExperience(id: string) {
   const supabase = createAdminClient();
   const { error } = await supabase.from("experience").delete().eq("id", id);
   if (error) throw new Error(error.message);
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   revalidatePath("/admin/experience");
 }
 
@@ -167,7 +167,7 @@ export async function saveProject(formData: FormData) {
     if (error) throw new Error(error.message);
   }
 
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   revalidatePath("/admin/projects");
 }
 
@@ -176,7 +176,7 @@ export async function deleteProject(id: string) {
   const supabase = createAdminClient();
   const { error } = await supabase.from("projects").delete().eq("id", id);
   if (error) throw new Error(error.message);
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   revalidatePath("/admin/projects");
 }
 
@@ -202,7 +202,7 @@ export async function saveSkillGroup(formData: FormData) {
     if (error) throw new Error(error.message);
   }
 
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   revalidatePath("/admin/skills");
 }
 
@@ -211,7 +211,7 @@ export async function deleteSkillGroup(id: string) {
   const supabase = createAdminClient();
   const { error } = await supabase.from("skill_groups").delete().eq("id", id);
   if (error) throw new Error(error.message);
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   revalidatePath("/admin/skills");
 }
 

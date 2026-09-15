@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { navLinks, profile } from "@/data/portfolio";
+import { navLinks } from "@/data/portfolio";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import type { ProfileData } from "@/lib/types";
 
 const sectionIds = navLinks.map((link) => link.href.slice(1));
 
-export function Header() {
+export function Header({ profile }: { profile: ProfileData }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [activeId, setActiveId] = useState("");
