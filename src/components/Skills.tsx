@@ -10,10 +10,10 @@ export function Skills({ groups }: { groups: SkillGroup[] }) {
         <SectionHeading
           eyebrow="Skills"
           title="Tools I use to ship"
-          description="From Laravel and Node APIs to Angular UIs, Firebase, and Dockerized services."
+          description="React/Next.js and Node.js for SaaS, plus Firebase, Laravel, and Salla/Zid integrations for GCC e-commerce."
         />
 
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {groups.map((group, index) => (
             <Reveal key={group.title} delay={index * 0.06}>
               <h3 className="font-display text-[1.15rem] font-bold text-navy-deep">

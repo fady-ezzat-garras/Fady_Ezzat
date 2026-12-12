@@ -13,7 +13,7 @@ export function About({ profile }: { profile: ProfileData }) {
           description={profile.summary}
         />
 
-        <div className="grid gap-8 border-t border-[var(--line)] pt-10 md:grid-cols-2">
+        <div className="grid gap-8 border-t border-[var(--line)] pt-10 md:grid-cols-2 xl:grid-cols-3">
           {profile.education.map((item, i) => (
             <Reveal key={item.school} delay={i * 0.08}>
               <p className="eyebrow text-[0.7rem] text-gold">Education</p>

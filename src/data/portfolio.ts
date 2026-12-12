@@ -1,8 +1,8 @@
 export const profile = {
   name: "Fady Ezzat",
   fullName: "Fady Ezzat Garras Wassef",
-  title: "Full-Stack Developer",
-  stackLine: "TypeScript · React/Next.js · Node.js · Angular",
+  title: "Full-Stack Software Engineer",
+  stackLine: "React · Next.js · Node.js · SaaS & E-commerce",
   location: "Assiut, Egypt",
   email: "fadyezzat321@gmail.com",
   phone: "+20 127 325 1511",
@@ -11,10 +11,10 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/fady-ezzat-garras/",
   github: "https://github.com/fady-ezzat-garras",
   summary:
-    "Software Engineer focused on SaaS and e-commerce systems. Strong foundation in TypeScript, asynchronous programming, and scalable frontend architecture. Designed and built Opex Loyalty, an engagement platform with a gamification engine and widget system for regional e-commerce (Salla/Zid). Expert in end-to-end system design, campaign automation, and performance optimization — solving business challenges with clean code regardless of the tech stack.",
+    "Full-Stack Software Engineer who designs, builds and ships SaaS products for e-commerce brands in Saudi Arabia and the GCC. Built two live products in the Opex family, both integrated with Salla and Zid: Opex Loyalty, a loyalty and predictive-retention platform, and Opex Engagement (Wahhed), an AI-assisted omnichannel support and marketing workspace for WhatsApp, Instagram, TikTok and X. Strong in React/Next.js, Node.js/Firebase and PHP/Laravel, third-party integrations and Arabic/RTL-first UX, and applies Generative AI to real workflows. Also an External Instructor at ITI.",
   shortPitch:
-    "I build SaaS and e-commerce products end-to-end — from gamification engines and storefront widgets to dashboards merchants actually use.",
-  cvUrl: "",
+    "I build SaaS and e-commerce products end-to-end — loyalty, predictive retention, and AI engagement merchants actually use.",
+  cvUrl: "/Fady_Ezzat_Garras_Resume.pdf",
   galleryUrls: ["/profile.jpeg"],
   education: [
     {
@@ -29,7 +29,7 @@ export const profile = {
     },
     {
       school: "Faculty of Specific Education — Information Technology",
-      detail: "Bachelor Degree · Grade: Very Good",
+      detail: "Bachelor's Degree · Grade: Very Good",
       period: "06/2018 – 06/2022",
     },
   ],
@@ -37,28 +37,41 @@ export const profile = {
 
 export const experience = [
   {
-    company: "Information Technology Institute (ITI)",
-    role: "External Instructor",
-    period: "10/2025 – Present",
-    location: "Egypt",
-    stack: "TypeScript · JavaScript (ES6+) · Frontend Architecture",
+    company: "Opex Loyalty & Opex Engagement",
+    role: "Full-Stack Software Engineer",
+    period: "Present",
+    location: "Remote · KSA / GCC",
+    stack: "React · Next.js · Node.js · Firebase · Salla · Zid · WhatsApp API",
     points: [
-      "Deliver intensive Frontend training focused on TypeScript, JavaScript (ES6+), and architectural best practices.",
-      "Lead technical workshops and deep code reviews to strengthen engineering thinking and problem-solving.",
-      "Translate complex concepts (state management, component lifecycle, reactive programming) into practical modules.",
-      "Help aspiring developers bridge academic learning with industry standards for scalable web apps.",
+      "Designed and built Opex Loyalty (useopex.com): configurable points/cashback, Bronze/Gold/Platinum tiers, referral leaderboard, and rewards for birthdays, reviews and social follows.",
+      "Engineered predictive Smart Campaigns that model each customer's consumption cycle, plus abandoned-cart, win-back, churn-recovery and points-expiry automations.",
+      "Built RFM-style customer segments, merchant tools (import/export, bulk points, audit logs), gamification (wheel-of-fortune, memory cards), and a bilingual embeddable storefront widget.",
+      "Integrated Salla, Zid, Shopify, Odoo POS, Mailchimp, Klaviyo, Taqnyat, Twilio and WhatsApp (Meta Cloud API) with 41 SMS, email and WhatsApp notification templates.",
+      "Built Opex Engagement / Wahhed (engagement.useopex.com): unified inbox for WhatsApp, Instagram, TikTok, X, Messenger and Telegram with ticketing and CRM.",
+      "Developed the AI layer — WhatsApp flow chatbot with human handoff, knowledge base (up to 1M characters) powering smart replies — plus visual workflow builder, broadcasts and analytics.",
     ],
   },
   {
-    company: "Freelance · Khamsat & Mostaql",
-    role: "Full-Stack Developer",
-    period: "01/2025 – Present",
-    location: "Remote · Egypt",
+    company: "Freelance · Mostaql & Khamsat",
+    role: "Full-Stack & Salla Theme Developer",
+    period: "Present",
+    location: "Remote",
     stack: "Salla · WooCommerce · WordPress · Custom Themes",
     points: [
-      "Delivered multiple custom Salla theme design and development projects on Khamsat and Mostaql with strong client reviews.",
-      "Built a multi-vendor online store with WooCommerce and WordPress for a Mostaql client.",
+      "Delivered 5 custom Salla store themes and a multi-vendor WooCommerce/WordPress marketplace from design to launch.",
+      "Rated 5.0/5 in every Mostaql review category with 100% project completion and repeat business from the same client.",
       "Focused on conversion-ready storefronts, RTL support, and merchant-facing customization for GCC e-commerce.",
+    ],
+  },
+  {
+    company: "Information Technology Institute (ITI)",
+    role: "External Instructor",
+    period: "Present",
+    location: "Egypt",
+    stack: "Freelancing · Client delivery · Mentorship",
+    points: [
+      "Train and mentor aspiring freelancers on the full client cycle: profiles on Mostaql, Khamsat, Upwork and Fiverr.",
+      "Cover proposals, pricing, negotiation and client management to bridge learning with real delivery.",
     ],
   },
 ];
@@ -67,31 +80,40 @@ export const projects = [
   {
     title: "Opex Loyalty",
     period: "2025",
-    stack: ["Node.js", "React", "Next.js", "Salla", "Zid"],
+    stack: ["React", "Next.js", "Node.js", "Salla", "Zid", "WhatsApp API"],
     description:
-      "B2B SaaS for customer retention via gamification and automated engagement. Built a modular gamification engine (missions, rewards, tiers), Salla/Zid integrations with real-time sync, a merchant dashboard, and a lightweight storefront widget that does not hurt page performance.",
+      "Loyalty and predictive-retention SaaS for GCC e-commerce. Points/cashback engine, tiers, referral leaderboard, RFM segments, Smart Campaigns, 41 notification templates, and a bilingual embeddable storefront widget — integrated with Salla, Zid, Shopify and more.",
+    href: "https://useopex.com/",
+  },
+  {
+    title: "Opex Engagement (Wahhed)",
+    period: "2025",
+    stack: ["React", "Next.js", "AI", "WhatsApp", "Salla", "Zid"],
+    description:
+      "AI-assisted omnichannel support and marketing workspace. Unified inbox across WhatsApp, Instagram, TikTok, X, Messenger and Telegram; knowledge-base smart replies; visual workflow builder; broadcasts; Salla/Zid sync; analytics and team roles.",
+    href: "https://engagement.useopex.com/",
+  },
+  {
+    title: "CyberLearn AI",
+    period: "2025",
+    stack: ["Laravel", "React", "Vite", "Tailwind CSS", "AI"],
+    description:
+      "Bilingual Arabic/English (RTL) cybersecurity learning platform built end-to-end: lessons, quizzes, curated videos, learner progress, and a multi-agent AI mentor (Guide, Tutor, Video) with hardened auth and rate limiting.",
   },
   {
     title: "Ofoq Themes Series",
     period: "2025",
-    stack: ["Salla", "SaaS Themes", "RTL", "Performance"],
+    stack: ["Salla", "RTL", "Performance", "SEO"],
     description:
-      "Premium multipurpose SaaS e-commerce themes on Salla (including Fashion & Apparel and Gaming/Digital Cards). Modular customization engine, mobile-first performance, SEO, and RTL support tailored to the GCC market.",
+      "Modular multipurpose Salla theme codebase powering industry editions (Fashion & Apparel, Gaming & Digital Cards). Optimized for speed, SEO and mobile-first RTL for GCC merchants.",
   },
   {
-    title: "Dibla Smart AI",
+    title: "Dibla — Gold & Jewelry Marketplace",
     period: "2025",
-    stack: ["AI", "Chatbots", "Frontend", "Backend"],
+    stack: ["React", "Node.js", "MongoDB", "Socket.IO", "OpenAI", "Stripe"],
     description:
-      "Participated in building an electronic platform for gold shops using AI and chatbots — covering frontend and backend delivery.",
+      "Top front-end contributor (99 commits) on an AI-enabled gold-shop marketplace: shop, product, booking and admin pages, OpenAI product descriptions, chat UI, role-based access, Stripe activation and Arabic localization.",
     href: "https://github.com/mohamed8112001/Gold-Frontend",
-  },
-  {
-    title: "Laravel CMS (CRUD)",
-    period: "2024",
-    stack: ["Laravel", "PHP", "MySQL"],
-    description:
-      "Laravel content management app with CRUD workflows and encrypted password security; used by 15+ content creators.",
   },
 ];
 
@@ -99,38 +121,53 @@ export const skillGroups = [
   {
     title: "Front-End",
     items: [
+      "JavaScript (ES6+)",
       "TypeScript",
-      "Angular (v12+)",
       "React",
       "Next.js",
-      "RxJS & Reactive Programming",
-      "State Management",
-      "UI/UX Collaboration",
+      "Angular",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "i18next (Arabic/RTL)",
     ],
   },
   {
     title: "Back-End",
     items: [
       "Node.js",
-      "Firebase (Firestore, Auth, Functions)",
+      "Express.js",
       "PHP / Laravel",
-      "Python",
+      "Firebase (Firestore, Auth, Functions)",
+      "Socket.IO",
       "REST APIs",
-      "SaaS Architecture",
+      "OpenAI API",
+      "Stripe",
     ],
   },
   {
     title: "Databases",
-    items: ["MongoDB", "Firebase Realtime DB", "MySQL", "SQL"],
+    items: ["MongoDB", "MySQL", "SQL", "Firebase Realtime DB"],
   },
   {
-    title: "Core Engineering",
+    title: "E-commerce & SaaS",
     items: [
-      "Component-Based Architecture",
-      "Frontend Security & Performance",
-      "Campaign Automation",
-      "E-commerce Integrations (Salla / Zid)",
-      "RTL & GCC Markets",
+      "Salla / Zid / Shopify",
+      "WooCommerce / WordPress",
+      "WhatsApp Business API",
+      "Storefront widgets",
+      "Marketing automation",
+      "SaaS architecture",
+    ],
+  },
+  {
+    title: "Engineering",
+    items: [
+      "Component-based architecture",
+      "Performance & SEO",
+      "Front-end security",
+      "Git & GitHub",
+      "Linux / Bash",
+      "Vercel",
     ],
   },
 ];

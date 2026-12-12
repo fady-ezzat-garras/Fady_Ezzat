@@ -44,11 +44,16 @@ function mapProfile(row: DbProfile): ProfileData {
 }
 
 function staticPortfolioData(): PortfolioData {
+  const galleryUrls =
+    staticProfile.galleryUrls?.length > 0
+      ? staticProfile.galleryUrls
+      : ["/profile.jpeg"];
+
   return {
     profile: {
       ...staticProfile,
-      profileImageUrl: "/profile.jpeg",
-      galleryUrls: ["/profile.jpeg"],
+      profileImageUrl: galleryUrls[0] ?? "/profile.jpeg",
+      galleryUrls,
       cvUrl: staticProfile.cvUrl ?? "",
     },
     experience: staticExperience,

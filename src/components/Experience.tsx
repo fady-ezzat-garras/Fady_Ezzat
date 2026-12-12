@@ -10,7 +10,7 @@ export function Experience({ items }: { items: ExperienceItem[] }) {
         <SectionHeading
           eyebrow="Experience"
           title="Where I’ve shipped production systems"
-          description="Wedding marketplaces, CRM platforms, event registration, and LMS modules — owned end to end."
+          description="Loyalty SaaS, omnichannel engagement, Salla themes, and mentoring — owned end to end for GCC e-commerce."
         />
 
         <div className="relative space-y-0 border-l border-[var(--line)] pl-6 md:pl-8">

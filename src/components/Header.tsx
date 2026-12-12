@@ -106,16 +106,16 @@ export function Header({ profile }: { profile: ProfileData }) {
           : undefined
       }
     >
-      <div className="section-pad container-max flex h-16 items-center justify-between md:h-[4.5rem]">
+      <div className="section-pad container-max flex h-16 items-center justify-between lg:h-[4.5rem]">
         <a
           href="#top"
-          className="font-display text-[1.15rem] font-bold text-navy-deep md:text-[1.3rem]"
+          className="font-display text-[1.15rem] font-bold text-navy-deep lg:text-[1.3rem]"
         >
           {profile.name}
           <span className="text-accent">.</span>
         </a>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-5 xl:gap-7 lg:flex" aria-label="Primary">
           {navLinks.map((link) => {
             const active = activeId === link.href.slice(1);
             return (
@@ -143,7 +143,7 @@ export function Header({ profile }: { profile: ProfileData }) {
           </a>
         </nav>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <ThemeToggle />
           <button
             type="button"
@@ -174,7 +174,7 @@ export function Header({ profile }: { profile: ProfileData }) {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="section-pad border-t border-[var(--line)] pb-6 pt-2 md:hidden"
+            className="section-pad border-t border-[var(--line)] pb-6 pt-2 lg:hidden"
             style={{ backgroundColor: "var(--header-bg)" }}
             aria-label="Mobile"
           >

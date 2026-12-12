@@ -10,10 +10,10 @@ export function Projects({ items }: { items: ProjectItem[] }) {
         <SectionHeading
           eyebrow="Projects"
           title="Selected work worth opening"
-          description="Systems focused on concurrency, roles, APIs, and real production constraints."
+          description="Live SaaS products, e-commerce themes, and AI-assisted platforms shipped for real merchants and learners."
         />
 
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {items.map((project, index) => (
             <Reveal key={project.title} delay={Math.min(index * 0.06, 0.24)}>
               {project.href ? (
@@ -70,7 +70,9 @@ function ProjectBody({
       </div>
       {withLink ? (
         <p className="mt-5 text-sm font-semibold text-accent">
-          View on GitHub →
+          {project.href?.includes("github.com")
+            ? "View on GitHub →"
+            : "Visit live site →"}
         </p>
       ) : null}
     </>
