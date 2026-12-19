@@ -1,6 +1,7 @@
 import { readFile } from "fs/promises";
 import path from "path";
 import { NextResponse } from "next/server";
+import { CV_PATH } from "@/data/portfolio";
 import { getPortfolioData } from "@/lib/portfolio-data";
 
 function sanitizeFilename(name: string) {
@@ -35,7 +36,7 @@ function filenameFromCvUrl(cvUrl: string, fallbackName: string) {
 
 export async function GET() {
   const data = await getPortfolioData();
-  const cvUrl = data.profile.cvUrl?.trim();
+  const cvUrl = data.profile.cvUrl?.trim() || CV_PATH;
 
   if (!cvUrl) {
     return NextResponse.json({ error: "CV not available" }, { status: 404 });

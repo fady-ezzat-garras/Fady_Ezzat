@@ -47,6 +47,7 @@ export default function AdminLoginPage() {
     }
 
     // Full navigation so auth cookies are sent on the next /admin request (important on Vercel).
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- cookie auth needs a full document load
     window.location.assign("/admin");
   }
 

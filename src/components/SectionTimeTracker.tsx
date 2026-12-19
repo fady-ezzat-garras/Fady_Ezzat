@@ -141,7 +141,7 @@ export function SectionTimeTracker() {
       activeSinceRef.current = section ? now : null;
     }
 
-    function flush(useBeacon = false) {
+    function flush() {
       const visitorId = getVisitorId();
       if (!visitorId) return;
 
@@ -178,10 +178,10 @@ export function SectionTimeTracker() {
     tickActiveSection();
 
     const tickId = window.setInterval(tickActiveSection, TICK_INTERVAL_MS);
-    const flushId = window.setInterval(() => flush(false), FLUSH_INTERVAL_MS);
+    const flushId = window.setInterval(() => flush(), FLUSH_INTERVAL_MS);
     const visitorIdPollId = window.setInterval(() => {
       if (!hasVisitorIdRef.current && getVisitorId()) {
-        flush(false);
+        flush();
       }
     }, 500);
 
@@ -191,13 +191,13 @@ export function SectionTimeTracker() {
     function handleVisibilityChange() {
       if (document.visibilityState === "hidden") {
         tickActiveSection();
-        flush(true);
+        flush();
       }
     }
 
     function handlePageHide() {
       tickActiveSection();
-      flush(true);
+      flush();
     }
 
     document.addEventListener("visibilitychange", handleVisibilityChange);
@@ -215,7 +215,7 @@ export function SectionTimeTracker() {
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       window.removeEventListener("pagehide", handlePageHide);
       tickActiveSection();
-      flush(true);
+      flush();
     };
   }, []);
 

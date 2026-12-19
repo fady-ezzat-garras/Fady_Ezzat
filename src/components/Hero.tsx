@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { HeroGallery } from "@/components/HeroGallery";
+import { CV_PATH } from "@/data/portfolio";
 import type { ProfileData } from "@/lib/types";
 
 export function Hero({ profile }: { profile: ProfileData }) {
@@ -46,14 +47,13 @@ export function Hero({ profile }: { profile: ProfileData }) {
             >
               Contact me
             </a>
-            {profile.cvUrl ? (
-              <a
-                href={`/api/cv?v=${encodeURIComponent(profile.cvUrl.split("v=").pop() || "1")}`}
-                className="inline-flex items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--surface)] px-5 py-3 text-[0.95rem] font-semibold tracking-[-0.01em] text-navy transition hover:border-accent/40"
-              >
-                Download CV
-              </a>
-            ) : null}
+            <a
+              href={CV_PATH}
+              download="Fady_Ezzat_Full_Stack_CV.pdf"
+              className="inline-flex items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--surface)] px-5 py-3 text-[0.95rem] font-semibold tracking-[-0.01em] text-navy transition hover:border-accent/40"
+            >
+              Download CV
+            </a>
           </div>
 
           <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-[0.95rem] font-medium text-ink-muted">

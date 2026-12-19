@@ -35,6 +35,11 @@ export type ExperienceItem = {
   sortOrder?: number;
 };
 
+export type ProjectLink = {
+  label: string;
+  href: string;
+};
+
 export type ProjectItem = {
   id?: string;
   title: string;
@@ -42,6 +47,7 @@ export type ProjectItem = {
   stack: string[];
   description: string;
   href?: string | null;
+  links?: ProjectLink[];
   sortOrder?: number;
 };
 

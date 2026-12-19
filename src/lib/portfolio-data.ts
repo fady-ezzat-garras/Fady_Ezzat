@@ -1,4 +1,5 @@
 import {
+  CV_PATH,
   experience as staticExperience,
   profile as staticProfile,
   projects as staticProjects,
@@ -10,9 +11,149 @@ import type {
   DbProfile,
   DbProject,
   DbSkillGroup,
+  ExperienceItem,
   PortfolioData,
   ProfileData,
+  ProjectItem,
+  SkillGroup,
 } from "@/lib/types";
+
+function normalizeKey(value: string) {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+function matchExperience(item: ExperienceItem) {
+  const haystack = normalizeKey(`${item.company} ${item.role}`);
+  if (haystack.includes("opex")) return staticExperience[0];
+  if (haystack.includes("freelance") || haystack.includes("mostaql") || haystack.includes("khamsat")) {
+    return staticExperience[1];
+  }
+  if (
+    haystack.includes("instructor") ||
+    haystack.includes("iti") ||
+    haystack.includes("nti")
+  ) {
+    return staticExperience[2];
+  }
+  return undefined;
+}
+
+function matchProject(item: ProjectItem) {
+  const title = normalizeKey(item.title);
+  if (title.includes("loyalty")) {
+    return staticProjects.find((project) =>
+      normalizeKey(project.title).includes("loyalty"),
+    );
+  }
+  if (title.includes("engagement") || title.includes("wahhed")) {
+    return staticProjects.find((project) =>
+      normalizeKey(project.title).includes("engagement"),
+    );
+  }
+  if (title.includes("cyberlearn") || title.includes("cyber learn")) {
+    return staticProjects.find((project) =>
+      normalizeKey(project.title).includes("cyberlearn"),
+    );
+  }
+  if (title.includes("ofoq")) {
+    return staticProjects.find((project) =>
+      normalizeKey(project.title).includes("ofoq"),
+    );
+  }
+  if (title.includes("dibla") || title.includes("jewelry") || title.includes("gold")) {
+    return staticProjects.find((project) =>
+      normalizeKey(project.title).includes("dibla"),
+    );
+  }
+  return staticProjects.find((project) => normalizeKey(project.title) === title);
+}
+
+function withCanonicalExperience(items: ExperienceItem[]): ExperienceItem[] {
+  if (!items.length) return staticExperience;
+
+  return items.map((item) => {
+    const canonical = matchExperience(item);
+    if (!canonical) return item;
+    return {
+      ...item,
+      company: canonical.company,
+      role: canonical.role,
+      period: canonical.period,
+      location: canonical.location,
+      stack: canonical.stack,
+      points: canonical.points,
+    };
+  });
+}
+
+function withCanonicalProjects(items: ProjectItem[]): ProjectItem[] {
+  if (!items.length) return staticProjects;
+
+  return items.map((item) => {
+    const canonical = matchProject(item);
+    if (!canonical) {
+      return {
+        ...item,
+        links: item.href
+          ? [
+              {
+                label: item.href.includes("github.com")
+                  ? "View on GitHub"
+                  : "Visit live site",
+                href: item.href,
+              },
+            ]
+          : [],
+      };
+    }
+
+    return {
+      ...item,
+      title: canonical.title,
+      stack: canonical.stack,
+      href: canonical.href,
+      links: canonical.links,
+    };
+  });
+}
+
+function withCanonicalSkills(groups: SkillGroup[]): SkillGroup[] {
+  const source = groups.length ? groups : staticSkillGroups;
+
+  return source.map((group) => {
+    if (normalizeKey(group.title) !== "back end") return group;
+    if (group.items.some((item) => normalizeKey(item) === "nestjs")) return group;
+
+    const items = [...group.items];
+    const expressIndex = items.findIndex((item) =>
+      normalizeKey(item).includes("express"),
+    );
+    items.splice(expressIndex >= 0 ? expressIndex + 1 : items.length, 0, "NestJS");
+    return { ...group, items };
+  });
+}
+
+function withCanonicalProfile(profile: ProfileData): ProfileData {
+  const summary = profile.summary.includes("NTI")
+    ? profile.summary
+    : staticProfile.summary;
+
+  return {
+    ...profile,
+    summary,
+    cvUrl: CV_PATH,
+    education: staticProfile.education,
+  };
+}
+
+function applyCanonicalPortfolio(data: PortfolioData): PortfolioData {
+  return {
+    profile: withCanonicalProfile(data.profile),
+    experience: withCanonicalExperience(data.experience),
+    projects: withCanonicalProjects(data.projects),
+    skillGroups: withCanonicalSkills(data.skillGroups),
+  };
+}
 
 function mapProfile(row: DbProfile): ProfileData {
   const phoneDigits = row.phone.replace(/\s/g, "");
@@ -38,7 +179,7 @@ function mapProfile(row: DbProfile): ProfileData {
     shortPitch: row.short_pitch,
     profileImageUrl: galleryUrls[0] ?? fallbackImage,
     galleryUrls,
-    cvUrl: row.cv_url ?? staticProfile.cvUrl ?? "",
+    cvUrl: row.cv_url?.trim() || staticProfile.cvUrl || CV_PATH,
     education: row.education?.length ? row.education : staticProfile.education,
   };
 }
@@ -49,17 +190,17 @@ function staticPortfolioData(): PortfolioData {
       ? staticProfile.galleryUrls
       : ["/profile.jpeg"];
 
-  return {
+  return applyCanonicalPortfolio({
     profile: {
       ...staticProfile,
       profileImageUrl: galleryUrls[0] ?? "/profile.jpeg",
       galleryUrls,
-      cvUrl: staticProfile.cvUrl ?? "",
+      cvUrl: staticProfile.cvUrl || CV_PATH,
     },
     experience: staticExperience,
     projects: staticProjects,
     skillGroups: staticSkillGroups,
-  };
+  });
 }
 
 export async function getPortfolioData(): Promise<PortfolioData> {
@@ -104,7 +245,7 @@ export async function getPortfolioData(): Promise<PortfolioData> {
       id: item.id,
       title: item.title,
       period: item.period,
-      stack: item.stack,
+      stack: item.stack ?? [],
       description: item.description,
       href: item.href,
       sortOrder: item.sort_order,
@@ -118,12 +259,12 @@ export async function getPortfolioData(): Promise<PortfolioData> {
       }),
     );
 
-    return {
+    return applyCanonicalPortfolio({
       profile,
       experience: experience.length ? experience : staticExperience,
       projects: projects.length ? projects : staticProjects,
       skillGroups: skillGroups.length ? skillGroups : staticSkillGroups,
-    };
+    });
   } catch {
     return staticPortfolioData();
   }

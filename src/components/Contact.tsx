@@ -1,6 +1,7 @@
 "use client";
 
 import { Reveal, SectionHeading } from "@/components/Reveal";
+import { CV_PATH } from "@/data/portfolio";
 import type { ProfileData } from "@/lib/types";
 
 function displayUrl(url: string) {
@@ -36,13 +37,11 @@ export function Contact({ profile }: { profile: ProfileData }) {
           value: displayUrl(profile.github),
         }
       : null,
-    profile.cvUrl
-      ? {
-          label: "CV",
-          href: `/api/cv?v=${encodeURIComponent(profile.cvUrl.split("v=").pop() || "1")}`,
-          value: "Download resume (PDF)",
-        }
-      : null,
+    {
+      label: "CV",
+      href: CV_PATH,
+      value: "Download CV (PDF)",
+    },
   ].filter((item): item is NonNullable<typeof item> => Boolean(item));
 
   return (
@@ -60,6 +59,7 @@ export function Contact({ profile }: { profile: ProfileData }) {
               <a
                 key={item.label}
                 href={item.href}
+                download={item.href.endsWith(".pdf") ? "Fady_Ezzat_Full_Stack_CV.pdf" : undefined}
                 target={item.href.startsWith("http") ? "_blank" : undefined}
                 rel={item.href.startsWith("http") ? "noreferrer" : undefined}
                 className="surface-card block p-5 hover:-translate-y-0.5"

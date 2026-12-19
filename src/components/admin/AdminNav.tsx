@@ -50,10 +50,6 @@ export function AdminNav({ initialCounts }: AdminNavProps) {
   const [counts, setCounts] = useState(initialCounts);
 
   useEffect(() => {
-    setCounts(initialCounts);
-  }, [initialCounts]);
-
-  useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
