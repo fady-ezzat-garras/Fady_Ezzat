@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { ChatMessage } from "@/lib/chat-types";
 
@@ -15,6 +15,14 @@ function getSessionId() {
   return id;
 }
 
+function subscribeSession() {
+  return () => {};
+}
+
+function getServerSessionId() {
+  return "";
+}
+
 export function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -24,31 +32,39 @@ export function ChatWidget() {
   const [loading, setLoading] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
-  const [sessionId, setSessionId] = useState("");
+  const sessionId = useSyncExternalStore(
+    subscribeSession,
+    getSessionId,
+    getServerSessionId,
+  );
   const bottomRef = useRef<HTMLDivElement>(null);
-
-  const loadMessages = useCallback(async (sid: string) => {
-    const response = await fetch(`/api/chat?sessionId=${sid}`, {
-      cache: "no-store",
-    });
-    if (!response.ok) return;
-    const data = await response.json();
-    if (data.enabled) setMessages(data.messages ?? []);
-  }, []);
-
-  useEffect(() => {
-    setSessionId(getSessionId());
-  }, []);
 
   useEffect(() => {
     if (!sessionId || !open) return;
 
-    setLoading(true);
-    loadMessages(sessionId).finally(() => setLoading(false));
+    let cancelled = false;
 
-    const interval = setInterval(() => loadMessages(sessionId), 4000);
-    return () => clearInterval(interval);
-  }, [sessionId, open, loadMessages]);
+    async function refreshMessages() {
+      const response = await fetch(`/api/chat?sessionId=${sessionId}`, {
+        cache: "no-store",
+      });
+      if (cancelled) return;
+      if (response.ok) {
+        const data = await response.json();
+        if (!cancelled && data.enabled) setMessages(data.messages ?? []);
+      }
+      if (!cancelled) setLoading(false);
+    }
+
+    void refreshMessages();
+    const interval = setInterval(() => {
+      void refreshMessages();
+    }, 4000);
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+    };
+  }, [sessionId, open]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -186,7 +202,13 @@ export function ChatWidget() {
 
       <motion.button
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() =>
+          setOpen((v) => {
+            const next = !v;
+            if (next) setLoading(true);
+            return next;
+          })
+        }
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         aria-label={open ? "Close chat" : "Open chat"}
