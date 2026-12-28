@@ -55,7 +55,7 @@ export default async function Home() {
         <Contact profile={data.profile} />
       </main>
       <Footer profile={data.profile} />
-      <ChatWidget />
+      <ChatWidget hostName={data.profile.name || "Fady"} />
     </>
   );
 }

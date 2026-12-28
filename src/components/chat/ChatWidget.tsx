@@ -23,7 +23,7 @@ function getServerSessionId() {
   return "";
 }
 
-export function ChatWidget() {
+export function ChatWidget({ hostName = "Fady" }: { hostName?: string }) {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [content, setContent] = useState("");
@@ -117,7 +117,7 @@ export function ChatWidget() {
             <div className="flex items-center justify-between border-b border-[var(--line)] bg-[var(--surface)] px-4 py-3">
               <div>
                 <p className="font-display text-sm font-bold text-navy-deep">
-                  Chat with Mohamed
+                  Chat with {hostName}
                 </p>
                 <p className="text-xs text-ink-muted">Usually replies soon</p>
               </div>
