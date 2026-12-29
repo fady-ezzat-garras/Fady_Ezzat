@@ -156,6 +156,28 @@ export const projects = [
       "AI-assisted omnichannel support and marketing workspace, live as Wahhed / وحّد. Unified inbox across WhatsApp, Instagram, TikTok, X, Messenger and Telegram; knowledge-base smart replies; visual workflow builder; broadcasts; Salla/Zid sync; analytics and team roles.",
     href: "https://engagement.useopex.com/",
     links: [{ label: "Live", href: "https://engagement.useopex.com/" }],
+    screenshots: [
+      {
+        src: "/projects/wahhed/dashboard.png",
+        alt: "Wahhed home dashboard with conversations, channels, and team workload",
+        caption: "Home dashboard",
+      },
+      {
+        src: "/projects/wahhed/channels.png",
+        alt: "Wahhed channel connections for WhatsApp, Instagram, Facebook, TikTok, Telegram, X, Google, Meta, and LinkedIn",
+        caption: "Channels",
+      },
+      {
+        src: "/projects/wahhed/platforms.png",
+        alt: "Wahhed social platforms page with published posts and engagement counts",
+        caption: "Platforms",
+      },
+      {
+        src: "/projects/wahhed/bot.png",
+        alt: "Wahhed bot settings with a test conversation and reply controls",
+        caption: "Bot",
+      },
+    ],
   },
   {
     title: "CyberLearn AI",

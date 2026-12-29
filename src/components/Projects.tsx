@@ -135,8 +135,9 @@ function ProjectGallery({ screenshots }: { screenshots: ProjectScreenshot[] }) {
           key={current.src}
           src={current.src}
           alt={current.alt}
-          width={1024}
-          height={514}
+          width={1856}
+          height={932}
+          unoptimized
           className="h-auto w-full"
           sizes="(max-width: 1120px) 100vw, 1120px"
         />
@@ -158,6 +159,7 @@ function ProjectGallery({ screenshots }: { screenshots: ProjectScreenshot[] }) {
               src={shot.src}
               alt=""
               fill
+              unoptimized
               sizes="112px"
               className="object-cover object-top"
             />
@@ -174,15 +176,16 @@ function ProjectGallery({ screenshots }: { screenshots: ProjectScreenshot[] }) {
           onClick={() => setOpen(false)}
         >
           <div
-            className="relative w-full max-w-5xl"
+            className="relative w-full max-w-6xl"
             onClick={(event) => event.stopPropagation()}
           >
             <Image
               key={current.src}
               src={current.src}
               alt={current.alt}
-              width={1024}
-              height={514}
+              width={1856}
+              height={932}
+              unoptimized
               className="h-auto w-full rounded-xl"
               sizes="100vw"
             />
