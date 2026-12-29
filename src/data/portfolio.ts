@@ -30,7 +30,7 @@ export const profile = {
     },
     {
       school: "ITI — Software Development Fundamentals",
-      detail: "Fundamentals Track · 19 May 2024 – 10 Oct 2024 · Sohag Branch",
+      detail: "Fundamentals Track · Sohag Branch",
       period: "05/2024 – 10/2024",
     },
     {
