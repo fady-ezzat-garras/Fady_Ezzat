@@ -10,6 +10,7 @@ const SECTIONS = [
   "experience",
   "projects",
   "skills",
+  "education",
   "contact",
 ] as const;
 
@@ -114,6 +115,7 @@ export function SectionTimeTracker() {
     experience: 0,
     projects: 0,
     skills: 0,
+    education: 0,
     contact: 0,
   });
   const activeSectionRef = useRef<SectionId | null>(null);

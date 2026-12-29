@@ -11,6 +11,7 @@ const SECTION_ORDER = [
   "experience",
   "projects",
   "skills",
+  "education",
   "contact",
 ] as const;
 
@@ -20,6 +21,7 @@ const SECTION_LABELS: Record<(typeof SECTION_ORDER)[number], string> = {
   experience: "Experience",
   projects: "Projects",
   skills: "Skills",
+  education: "Education",
   contact: "Contact",
 };
 

@@ -61,6 +61,7 @@ export type ProjectItem = {
   period: string;
   stack: string[];
   description: string;
+  highlights?: string[];
   features?: ProjectFeatureGroup[];
   href?: string | null;
   links?: ProjectLink[];

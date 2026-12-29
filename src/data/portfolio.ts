@@ -3,7 +3,7 @@ export const CV_PATH = "/Fady_Ezzat_Full_Stack_CV.pdf";
 export const profile = {
   name: "Fady Ezzat",
   fullName: "Fady Ezzat Garras Wassef",
-  title: "Full-Stack Software Engineer",
+  title: "Full-Stack Software Engineer · 3+ years",
   stackLine: "React · Next.js · Node.js · SaaS & E-commerce",
   location: "Assiut, Egypt",
   email: "fadyezzat321@gmail.com",
@@ -17,7 +17,7 @@ export const profile = {
   languages: "Arabic — Native · English — Intermediate (B1)",
   militaryService: "Completed",
   summary:
-    "Full-Stack Software Engineer who designs, builds and ships SaaS products for e-commerce brands in Saudi Arabia and the GCC. Built two live products in the Opex family, both integrated with Salla and Zid: Opex Loyalty, a loyalty and predictive-retention platform, and Opex Engagement (Wahhed), an AI-assisted omnichannel support and marketing workspace for WhatsApp, Instagram, TikTok and X. Strong in React/Next.js, Node.js/Firebase and PHP/Laravel, third-party integrations and Arabic/RTL-first UX, and applies Generative AI to real workflows. Also an External Instructor at ITI and NTI, teaching freelancing: profiles, proposals, pricing, negotiation, and client communication.",
+    "Full-Stack Software Engineer building SaaS and e-commerce products for GCC merchants. I built Opex Loyalty and Opex Engagement (Wahhed), both live and integrated with Salla and Zid. Strong in React/Next.js, Node.js and Laravel, third-party integrations, Arabic/RTL UX, and practical AI. I also teach freelancing at ITI and NTI.",
   shortPitch:
     "I build SaaS and e-commerce products end-to-end — loyalty, predictive retention, and AI engagement merchants actually use.",
   cvUrl: CV_PATH,
@@ -34,7 +34,7 @@ export const profile = {
       period: "05/2024 – 10/2024",
     },
     {
-      school: "Faculty of Specific Education — Information Technology",
+      school: "Faculty of Specific Education — Educational Technology",
       detail: "Bachelor's Degree · Grade: Very Good",
       period: "06/2018 – 06/2022",
     },
@@ -49,12 +49,9 @@ export const experience = [
     location: "Remote · KSA / GCC",
     stack: "React · Next.js · Node.js · Firebase · Salla · Zid · WhatsApp API",
     points: [
-      "Built Opex Loyalty (useopex.com): configurable points and cashback, Bronze-to-Platinum tiers, referral leaderboard, and rewards for birthdays, reviews and social follows.",
-      "Engineered predictive Smart Campaigns that model each customer's consumption cycle, plus abandoned-cart, win-back, churn-recovery and points-expiry automations.",
-      "Built RFM-style customer segments, merchant tools (import/export, bulk points, audit logs), gamification, and a bilingual embeddable storefront widget.",
-      "Integrated Salla, Zid, Shopify (beta), Odoo POS, Mailchimp, Klaviyo, Taqnyat, Twilio and WhatsApp (Meta Cloud API), with bilingual SMS, email and WhatsApp templates.",
-      "Built Opex Engagement / Wahhed (engagement.useopex.com), live as وحّد: one inbox for WhatsApp, Instagram, TikTok, X, Messenger and Telegram, with assignment, tickets and saved replies.",
-      "Developed the AI layer — a WhatsApp chatbot with order tracking and human handoff, plus knowledge-base replies — and visual workflows, WhatsApp campaigns, social publishing and analytics.",
+      "Built and shipped two live SaaS products for GCC merchants: Opex Loyalty (loyalty & predictive retention) and Opex Engagement / Wahhed (AI-assisted omnichannel support & marketing).",
+      "Designed a separate integration layer for each platform (Salla, Zid, Shopify beta, Odoo POS), so platform-specific data models never forced changes to the core database.",
+      "Integrated WhatsApp (Meta Cloud API), SMS, email, and AI knowledge-base replies into automated workflows that recover sales and cut manual support work for merchants.",
     ],
   },
   {
@@ -66,7 +63,6 @@ export const experience = [
     points: [
       "Delivered 5 custom Salla store themes and a multi-vendor WooCommerce/WordPress marketplace from design to launch.",
       "Rated 5.0/5 in every Mostaql review category with 100% project completion and repeat business from the same client.",
-      "Client profiles: mostaql.com/u/FadyEzzat_foda and khamsat.com/user/fadyezzat321.",
       "Focused on conversion-ready storefronts, RTL support, and merchant-facing customization for GCC e-commerce.",
     ],
   },
@@ -77,8 +73,7 @@ export const experience = [
     location: "Egypt",
     stack: "Freelancing · Profiles · Proposals · Pricing · Negotiation · Client communication",
     points: [
-      "Currently teaching at both the Information Technology Institute (ITI) and the National Telecommunication Institute (NTI).",
-      "Teach freelancing profiles on Mostaql, Khamsat, Upwork and Fiverr, plus proposals, pricing, negotiation, and client communication.",
+      "Teach freelancing at ITI and NTI: building profiles on Mostaql, Khamsat, Upwork and Fiverr, writing proposals, pricing, negotiation, and client communication.",
     ],
   },
 ];
@@ -89,7 +84,12 @@ export const projects = [
     period: "2025 – Present",
     stack: ["React", "Next.js", "Node.js", "Firebase", "Salla", "Zid", "Shopify", "Odoo POS"],
     description:
-      "Bilingual loyalty and retention SaaS for online merchants, especially in Saudi Arabia and the GCC. A connected Salla, Zid, Shopify beta, or Odoo POS store turns purchases into points, cashback, tiers, and rewards, while automated campaigns recover abandoned carts and bring customers back over email, SMS, and WhatsApp.",
+      "Loyalty and retention SaaS that turns a merchant's one-time buyers into repeat customers, for Salla, Zid, Shopify and Odoo POS stores.",
+    highlights: [
+      "Points, cashback and tiers engine with product-level rules and cart redemption, so merchants reward loyalty while controlling costs.",
+      "Smart Campaigns that predict each customer's next purchase, plus abandoned-cart, win-back and churn-recovery automations over email, SMS and WhatsApp.",
+      "Referrals, review and social-follow rewards, and games (spin the wheel, memory cards, mystery box) to acquire customers and boost engagement.",
+    ],
     features: [
       {
         title: "Loyalty engine",
@@ -189,7 +189,12 @@ export const projects = [
     period: "2025 – Present",
     stack: ["React", "Next.js", "AI", "WhatsApp", "Salla", "Zid"],
     description:
-      "Bilingual customer-engagement workspace for merchant teams, live as Wahhed / وحّد. It collects WhatsApp, Instagram, Messenger, Telegram, TikTok, and X conversations in one inbox, then adds ticketing, social publishing, campaigns, and AI-assisted replies connected to Salla and Zid.",
+      "AI-assisted workspace that puts a merchant's support, campaigns and social media in one place, connected to Salla and Zid.",
+    highlights: [
+      "One inbox for WhatsApp, Instagram, Messenger, Telegram, TikTok and X, with assignment, tickets and saved replies, so teams reply without switching apps.",
+      "WhatsApp chatbot with order tracking and human handoff, plus AI replies from the merchant's own knowledge base, handling routine questions 24/7.",
+      "Visual workflows, WhatsApp campaigns and social scheduling with analytics, cutting manual follow-up for merchant teams.",
+    ],
     features: [
       {
         title: "Inbox and support",
@@ -306,12 +311,10 @@ export const skillGroups = [
       "React",
       "Next.js",
       "Angular",
-      "HTML5 / CSS3",
       "Tailwind CSS",
       "shadcn/ui",
       "React Hook Form / Zod",
       "i18next (Arabic/RTL)",
-      "Vite",
     ],
   },
   {
@@ -350,7 +353,6 @@ export const skillGroups = [
       "Component-based architecture",
       "Performance & SEO",
       "Front-end security",
-      "Git & GitHub",
       "Linux / Bash",
       "Vercel",
     ],

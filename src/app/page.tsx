@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { About } from "@/components/About";
 import { AnimatedBackground } from "@/components/AnimatedBackground";
 import { Contact } from "@/components/Contact";
+import { Education } from "@/components/Education";
 import { Experience } from "@/components/Experience";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -60,6 +61,7 @@ export default async function Home() {
         <Experience items={data.experience} />
         <Projects items={data.projects} />
         <Skills groups={data.skillGroups} />
+        <Education profile={data.profile} />
         <Contact profile={data.profile} />
       </main>
       <Footer profile={data.profile} />

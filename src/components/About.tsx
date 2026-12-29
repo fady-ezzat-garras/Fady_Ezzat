@@ -1,6 +1,6 @@
 "use client";
 
-import { Reveal, SectionHeading } from "@/components/Reveal";
+import { SectionHeading } from "@/components/Reveal";
 import type { ProfileData } from "@/lib/types";
 
 export function About({ profile }: { profile: ProfileData }) {
@@ -12,38 +12,6 @@ export function About({ profile }: { profile: ProfileData }) {
           title="Production-minded full stack work"
           description={profile.summary}
         />
-
-        <div className="grid gap-8 border-t border-[var(--line)] pt-10 md:grid-cols-2 xl:grid-cols-3">
-          {profile.education.map((item, i) => (
-            <Reveal key={item.school} delay={i * 0.08}>
-              <p className="eyebrow text-[0.7rem] text-gold">Education</p>
-              <h3 className="mt-3 font-display text-[1.25rem] font-bold leading-snug text-navy-deep md:text-[1.35rem]">
-                {item.school}
-              </h3>
-              <p className="mt-2 text-[0.98rem] leading-[1.7] text-ink-muted">
-                {item.detail}
-              </p>
-              <p className="mt-1 text-sm font-medium text-ink-muted/80">
-                {item.period}
-              </p>
-            </Reveal>
-          ))}
-        </div>
-
-        <div className="mt-10 grid gap-8 border-t border-[var(--line)] pt-10 md:grid-cols-2">
-          <Reveal>
-            <p className="eyebrow text-[0.7rem] text-gold">Languages</p>
-            <p className="mt-3 text-[0.98rem] leading-[1.7] text-ink-muted">
-              {profile.languages}
-            </p>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <p className="eyebrow text-[0.7rem] text-gold">Military Service</p>
-            <p className="mt-3 text-[0.98rem] leading-[1.7] text-ink-muted">
-              {profile.militaryService}
-            </p>
-          </Reveal>
-        </div>
       </div>
     </section>
   );

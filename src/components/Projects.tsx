@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Reveal, SectionHeading } from "@/components/Reveal";
 import type {
   ProjectFeatureGroup,
@@ -70,7 +70,12 @@ function ProjectBody({ project }: { project: ProjectItem }) {
       <p className="mt-3 text-[0.98rem] leading-[1.7] text-ink-muted">
         {project.description}
       </p>
-      {project.features?.length ? <ProjectFeatures groups={project.features} /> : null}
+      {project.highlights?.length ? (
+        <ProjectHighlights items={project.highlights} />
+      ) : null}
+      {project.features?.length ? (
+        <ProjectFeatures groups={project.features} />
+      ) : null}
       {project.stack.length > 0 ? (
         <div className="mt-5 flex flex-wrap gap-2">
           {project.stack.map((tech) => (
@@ -105,27 +110,61 @@ function ProjectBody({ project }: { project: ProjectItem }) {
   );
 }
 
-function ProjectFeatures({ groups }: { groups: ProjectFeatureGroup[] }) {
+function ProjectHighlights({ items }: { items: string[] }) {
   return (
-    <div className="mt-5 grid min-w-0 gap-3 sm:grid-cols-2 sm:gap-4">
-      {groups.map((group) => (
-        <div
-          key={group.title}
-          className="min-w-0 rounded-xl border border-line bg-bg-soft/70 p-3 sm:p-4"
+    <ul className="mt-4 space-y-2.5">
+      {items.map((item) => (
+        <li
+          key={item}
+          className="relative break-words pl-4 text-[0.98rem] leading-[1.7] text-ink-muted before:absolute before:left-0 before:top-[0.7em] before:h-1 before:w-1 before:rounded-full before:bg-sky"
         >
-          <p className="text-sm font-semibold text-navy-deep">{group.title}</p>
-          <ul className="mt-2 space-y-1.5">
-            {group.items.map((item) => (
-              <li
-                key={item}
-                className="relative break-words pl-4 text-sm leading-6 text-ink-muted before:absolute before:left-0 before:top-[0.65em] before:h-1 before:w-1 before:rounded-full before:bg-sky"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
+          {item}
+        </li>
       ))}
+    </ul>
+  );
+}
+
+function ProjectFeatures({ groups }: { groups: ProjectFeatureGroup[] }) {
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+
+  return (
+    <div className="mt-4 min-w-0">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen((value) => !value)}
+        className="text-sm font-semibold text-accent transition hover:text-accent-strong"
+      >
+        {open ? "Hide features" : "See all features"}
+      </button>
+      {open ? (
+        <div
+          id={panelId}
+          className="mt-4 grid min-w-0 gap-3 sm:grid-cols-2 sm:gap-4"
+        >
+          {groups.map((group) => (
+            <div
+              key={group.title}
+              className="min-w-0 rounded-xl border border-line bg-bg-soft/70 p-3 sm:p-4"
+            >
+              <p className="text-sm font-semibold text-navy-deep">{group.title}</p>
+              <ul className="mt-2 space-y-1.5">
+                {group.items.map((item) => (
+                  <li
+                    key={item}
+                    className="relative break-words pl-4 text-sm leading-6 text-ink-muted before:absolute before:left-0 before:top-[0.65em] before:h-1 before:w-1 before:rounded-full before:bg-sky"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      ) : null}
     </div>
   );
 }

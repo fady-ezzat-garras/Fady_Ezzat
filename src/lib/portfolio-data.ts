@@ -113,6 +113,7 @@ function withCanonicalProjects(items: ProjectItem[]): ProjectItem[] {
       period: canonical.period,
       stack: canonical.stack,
       description: canonical.description,
+      highlights: canonical.highlights,
       features: canonical.features,
       href: canonical.href,
       links: canonical.links,
@@ -126,13 +127,10 @@ function withCanonicalSkills(_groups: SkillGroup[]): SkillGroup[] {
 }
 
 function withCanonicalProfile(profile: ProfileData): ProfileData {
-  const summary = profile.summary.includes("NTI")
-    ? profile.summary
-    : staticProfile.summary;
-
   return {
     ...profile,
-    summary,
+    title: staticProfile.title,
+    summary: staticProfile.summary,
     cvUrl: CV_PATH,
     education: staticProfile.education,
     languages: staticProfile.languages,

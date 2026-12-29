@@ -56,6 +56,7 @@ const TRACKED_SECTIONS = [
   "experience",
   "projects",
   "skills",
+  "education",
   "contact",
 ] as const;
 
