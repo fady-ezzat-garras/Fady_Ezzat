@@ -50,12 +50,18 @@ export type ProjectScreenshot = {
   caption: string;
 };
 
+export type ProjectFeatureGroup = {
+  title: string;
+  items: string[];
+};
+
 export type ProjectItem = {
   id?: string;
   title: string;
   period: string;
   stack: string[];
   description: string;
+  features?: ProjectFeatureGroup[];
   href?: string | null;
   links?: ProjectLink[];
   screenshots?: ProjectScreenshot[];

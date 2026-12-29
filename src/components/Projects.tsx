@@ -3,7 +3,12 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Reveal, SectionHeading } from "@/components/Reveal";
-import type { ProjectItem, ProjectLink, ProjectScreenshot } from "@/lib/types";
+import type {
+  ProjectFeatureGroup,
+  ProjectItem,
+  ProjectLink,
+  ProjectScreenshot,
+} from "@/lib/types";
 
 function projectLinks(project: ProjectItem): ProjectLink[] {
   if (project.links?.length) return project.links;
@@ -65,6 +70,7 @@ function ProjectBody({ project }: { project: ProjectItem }) {
       <p className="mt-3 text-[0.98rem] leading-[1.7] text-ink-muted">
         {project.description}
       </p>
+      {project.features?.length ? <ProjectFeatures groups={project.features} /> : null}
       {project.stack.length > 0 ? (
         <div className="mt-5 flex flex-wrap gap-2">
           {project.stack.map((tech) => (
@@ -96,6 +102,28 @@ function ProjectBody({ project }: { project: ProjectItem }) {
         </div>
       ) : null}
     </>
+  );
+}
+
+function ProjectFeatures({ groups }: { groups: ProjectFeatureGroup[] }) {
+  return (
+    <div className="mt-5 grid gap-4 md:grid-cols-2">
+      {groups.map((group) => (
+        <div key={group.title} className="rounded-xl border border-line bg-bg-soft/70 p-4">
+          <p className="text-sm font-semibold text-navy-deep">{group.title}</p>
+          <ul className="mt-2 space-y-1.5">
+            {group.items.map((item) => (
+              <li
+                key={item}
+                className="relative pl-4 text-sm leading-6 text-ink-muted before:absolute before:left-0 before:top-[0.65em] before:h-1 before:w-1 before:rounded-full before:bg-sky"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
   );
 }
 

@@ -52,9 +52,9 @@ export const experience = [
       "Built Opex Loyalty (useopex.com): configurable points and cashback, Bronze-to-Platinum tiers, referral leaderboard, and rewards for birthdays, reviews and social follows.",
       "Engineered predictive Smart Campaigns that model each customer's consumption cycle, plus abandoned-cart, win-back, churn-recovery and points-expiry automations.",
       "Built RFM-style customer segments, merchant tools (import/export, bulk points, audit logs), gamification, and a bilingual embeddable storefront widget.",
-      "Integrated Salla, Zid, Shopify, Odoo POS, Mailchimp, Klaviyo, Taqnyat, Twilio and WhatsApp (Meta Cloud API) with 41 SMS, email and WhatsApp notification templates.",
-      "Built Opex Engagement / Wahhed (engagement.useopex.com), live as وحّد: unified inbox for WhatsApp, Instagram, TikTok, X, Messenger and Telegram with ticketing and CRM.",
-      "Developed the AI layer — WhatsApp flow chatbot with human handoff, knowledge base smart replies — plus visual workflow builder, broadcasts and analytics.",
+      "Integrated Salla, Zid, Shopify (beta), Odoo POS, Mailchimp, Klaviyo, Taqnyat, Twilio and WhatsApp (Meta Cloud API), with bilingual SMS, email and WhatsApp templates.",
+      "Built Opex Engagement / Wahhed (engagement.useopex.com), live as وحّد: one inbox for WhatsApp, Instagram, TikTok, X, Messenger and Telegram, with assignment, tickets and saved replies.",
+      "Developed the AI layer — a WhatsApp chatbot with order tracking and human handoff, plus knowledge-base replies — and visual workflows, WhatsApp campaigns, social publishing and analytics.",
     ],
   },
   {
@@ -87,9 +87,45 @@ export const projects = [
   {
     title: "Opex Loyalty",
     period: "2025 – Present",
-    stack: ["React", "Next.js", "Node.js", "Firebase", "Salla", "Zid", "Shopify"],
+    stack: ["React", "Next.js", "Node.js", "Firebase", "Salla", "Zid", "Shopify", "Odoo POS"],
     description:
-      "Loyalty and predictive-retention SaaS for GCC e-commerce. Points and cashback engine, tiers, referral leaderboard, RFM segments, Smart Campaigns, 41 notification templates, and a bilingual embeddable storefront widget — integrated with Salla, Zid, Shopify and more.",
+      "Bilingual loyalty and retention SaaS for online merchants, especially in Saudi Arabia and the GCC. A connected Salla, Zid, Shopify beta, or Odoo POS store turns purchases into points, cashback, tiers, and rewards, while automated campaigns recover abandoned carts and bring customers back over email, SMS, and WhatsApp.",
+    features: [
+      {
+        title: "Loyalty engine",
+        items: [
+          "Configurable order cashback, points per currency unit, minimum order amount, point expiry, and pending points.",
+          "Cart redemption, plus rewards for fixed discounts, percentage discounts, and free shipping.",
+          "Reward rules by product, category, brand, customer type, date range, and a per-order reward cap.",
+        ],
+      },
+      {
+        title: "Tiers, referrals, and earning",
+        items: [
+          "Arabic and English tiers with point ranges, multipliers, a default tier, and tier statistics.",
+          "Extra earning for birthdays, product or store reviews, and social follows across major platforms.",
+          "Two-sided referrals with unique codes, referral tracking, and a leaderboard of top referrers.",
+        ],
+      },
+      {
+        title: "Retention automation",
+        items: [
+          "Abandoned-cart, win-back, churn-recovery, retargeting, first-order anniversary, and points-expiry campaigns.",
+          "Smart Campaigns that remind a customer near the expected time of a repeat purchase.",
+          "Segment-based sends with audience preview, so each customer receives a rule once.",
+        ],
+      },
+      {
+        title: "Merchant operations",
+        items: [
+          "Dynamic and manual customer segments, customer profiles, bulk point adjustments, and CSV or Excel import.",
+          "Games with prize probabilities and play limits: memory cards, spin the wheel, and mystery box.",
+          "Revenue, redemption, tier, and campaign reports, plus a bilingual storefront widget merchants can brand.",
+          "Separate integration layers for Salla, Zid, Shopify, and Odoo POS, with Mailchimp, Klaviyo, Taqnyat, Twilio, and WhatsApp via Meta Cloud API.",
+          "Team permissions per module and an activity log for merchant actions and point changes.",
+        ],
+      },
+    ],
     href: "https://useopex.com/",
     links: [
       { label: "Live", href: "https://useopex.com/" },
@@ -153,7 +189,41 @@ export const projects = [
     period: "2025 – Present",
     stack: ["React", "Next.js", "AI", "WhatsApp", "Salla", "Zid"],
     description:
-      "AI-assisted omnichannel support and marketing workspace, live as Wahhed / وحّد. Unified inbox across WhatsApp, Instagram, TikTok, X, Messenger and Telegram; knowledge-base smart replies; visual workflow builder; broadcasts; Salla/Zid sync; analytics and team roles.",
+      "Bilingual customer-engagement workspace for merchant teams, live as Wahhed / وحّد. It collects WhatsApp, Instagram, Messenger, Telegram, TikTok, and X conversations in one inbox, then adds ticketing, social publishing, campaigns, and AI-assisted replies connected to Salla and Zid.",
+    features: [
+      {
+        title: "Inbox and support",
+        items: [
+          "Unified inbox for customer messages across WhatsApp, Instagram, TikTok, X, Facebook Messenger, and Telegram.",
+          "Conversation assignment, ownership, and private team notes, so each customer has a responsible agent.",
+          "Support tickets with priority, category, status, and assignee, plus saved replies with customer and order variables.",
+        ],
+      },
+      {
+        title: "Bot and AI replies",
+        items: [
+          "WhatsApp chatbot with a welcome message, branching menu buttons, order tracking, and a fallback reply.",
+          "Human handoff when the customer needs an agent, including a transfer message and a waiting reply.",
+          "Knowledge-base smart replies and an AI chat widget for connected Salla and Zid storefronts.",
+        ],
+      },
+      {
+        title: "Marketing and social",
+        items: [
+          "WhatsApp campaigns using approved templates, with send history, status, and preview.",
+          "Visual workflows triggered by messages, conversations, tags, orders, contacts, webhooks, or a schedule.",
+          "Multi-account publishing, drafts, a content calendar, platform-specific post settings, comments, and ad accounts.",
+        ],
+      },
+      {
+        title: "Workspace and reporting",
+        items: [
+          "Workspace dashboard for conversations, response activity, channel performance, and items that need attention.",
+          "Analytics for inbox response times, outbound message sources, social reach, and best posting times.",
+          "Salla and Zid sync, channel connection controls, owner/admin/member roles, and monthly or yearly plans.",
+        ],
+      },
+    ],
     href: "https://engagement.useopex.com/",
     links: [{ label: "Live", href: "https://engagement.useopex.com/" }],
     screenshots: [

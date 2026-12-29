@@ -113,6 +113,7 @@ function withCanonicalProjects(items: ProjectItem[]): ProjectItem[] {
       period: canonical.period,
       stack: canonical.stack,
       description: canonical.description,
+      features: canonical.features,
       href: canonical.href,
       links: canonical.links,
       screenshots: canonical.screenshots,
