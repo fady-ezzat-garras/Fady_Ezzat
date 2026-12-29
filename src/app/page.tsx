@@ -32,7 +32,15 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title,
       description,
+      url: "https://fady-ezzat.vercel.app",
       type: "website",
+      images: [{ url: "/profile.jpeg", alt: name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["/profile.jpeg"],
     },
   };
 }

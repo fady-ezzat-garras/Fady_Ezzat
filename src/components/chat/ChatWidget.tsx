@@ -119,7 +119,9 @@ export function ChatWidget({ hostName = "Fady" }: { hostName?: string }) {
                 <p className="font-display text-sm font-bold text-navy-deep">
                   Chat with {hostName}
                 </p>
-                <p className="text-xs text-ink-muted">Usually replies soon</p>
+                <p className="text-xs text-ink-muted">
+                  Send a message about a role or project
+                </p>
               </div>
               <button
                 type="button"

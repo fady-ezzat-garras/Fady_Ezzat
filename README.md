@@ -89,7 +89,7 @@ src/components/          Public site UI, theme toggle, and chat widget
 src/components/admin/    Admin dashboard forms and tables
 src/data/portfolio.ts    Static fallback content and CV path
 src/lib/                 Supabase clients, portfolio loading, visits, and chat
-public/                  Profile photo, CV PDFs, and static assets
+public/                  Profile photo, CV PDF, project screenshots, and static assets
 ```
 
 ## Author

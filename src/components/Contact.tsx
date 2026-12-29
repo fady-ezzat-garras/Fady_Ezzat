@@ -37,6 +37,20 @@ export function Contact({ profile }: { profile: ProfileData }) {
           value: displayUrl(profile.github),
         }
       : null,
+    profile.mostaql
+      ? {
+          label: "Mostaql",
+          href: profile.mostaql,
+          value: displayUrl(profile.mostaql),
+        }
+      : null,
+    profile.khamsat
+      ? {
+          label: "Khamsat",
+          href: profile.khamsat,
+          value: displayUrl(profile.khamsat),
+        }
+      : null,
     {
       label: "CV",
       href: CV_PATH,
@@ -50,7 +64,7 @@ export function Contact({ profile }: { profile: ProfileData }) {
         <SectionHeading
           eyebrow="Contact"
           title="Let’s build something solid"
-          description="Open to full-time roles and serious freelance work. Reach out and I’ll reply quickly."
+          description="Open to full-time roles and remote work. Reach out by email, WhatsApp, or the chat."
         />
 
         <Reveal>

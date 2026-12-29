@@ -110,27 +110,18 @@ function withCanonicalProjects(items: ProjectItem[]): ProjectItem[] {
     return {
       ...item,
       title: canonical.title,
+      period: canonical.period,
       stack: canonical.stack,
+      description: canonical.description,
       href: canonical.href,
       links: canonical.links,
+      screenshots: canonical.screenshots,
     };
   });
 }
 
-function withCanonicalSkills(groups: SkillGroup[]): SkillGroup[] {
-  const source = groups.length ? groups : staticSkillGroups;
-
-  return source.map((group) => {
-    if (normalizeKey(group.title) !== "back end") return group;
-    if (group.items.some((item) => normalizeKey(item) === "nestjs")) return group;
-
-    const items = [...group.items];
-    const expressIndex = items.findIndex((item) =>
-      normalizeKey(item).includes("express"),
-    );
-    items.splice(expressIndex >= 0 ? expressIndex + 1 : items.length, 0, "NestJS");
-    return { ...group, items };
-  });
+function withCanonicalSkills(_groups: SkillGroup[]): SkillGroup[] {
+  return staticSkillGroups;
 }
 
 function withCanonicalProfile(profile: ProfileData): ProfileData {
@@ -143,6 +134,10 @@ function withCanonicalProfile(profile: ProfileData): ProfileData {
     summary,
     cvUrl: CV_PATH,
     education: staticProfile.education,
+    languages: staticProfile.languages,
+    militaryService: staticProfile.militaryService,
+    mostaql: staticProfile.mostaql,
+    khamsat: staticProfile.khamsat,
   };
 }
 
@@ -175,6 +170,10 @@ function mapProfile(row: DbProfile): ProfileData {
     whatsapp: row.whatsapp?.trim() || "",
     linkedin: row.linkedin?.trim() || "",
     github: row.github?.trim() || "",
+    mostaql: staticProfile.mostaql,
+    khamsat: staticProfile.khamsat,
+    languages: staticProfile.languages,
+    militaryService: staticProfile.militaryService,
     summary: row.summary,
     shortPitch: row.short_pitch,
     profileImageUrl: galleryUrls[0] ?? fallbackImage,

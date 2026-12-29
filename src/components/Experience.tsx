@@ -9,8 +9,8 @@ export function Experience({ items }: { items: ExperienceItem[] }) {
       <div className="container-max">
         <SectionHeading
           eyebrow="Experience"
-          title="Where I’ve shipped production systems"
-          description="Loyalty SaaS, omnichannel engagement, Salla themes, and mentoring — owned end to end for GCC e-commerce."
+          title="Where I’ve built and taught"
+          description="Loyalty SaaS, omnichannel engagement, Salla themes, and freelance mentoring for GCC e-commerce."
         />
 
         <div className="relative space-y-0 border-l border-[var(--line)] pl-6 md:pl-8">

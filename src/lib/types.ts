@@ -16,6 +16,10 @@ export type ProfileData = {
   whatsapp: string;
   linkedin: string;
   github: string;
+  mostaql: string;
+  khamsat: string;
+  languages: string;
+  militaryService: string;
   summary: string;
   shortPitch: string;
   profileImageUrl: string;
@@ -40,6 +44,12 @@ export type ProjectLink = {
   href: string;
 };
 
+export type ProjectScreenshot = {
+  src: string;
+  alt: string;
+  caption: string;
+};
+
 export type ProjectItem = {
   id?: string;
   title: string;
@@ -48,6 +58,7 @@ export type ProjectItem = {
   description: string;
   href?: string | null;
   links?: ProjectLink[];
+  screenshots?: ProjectScreenshot[];
   sortOrder?: number;
 };
 
