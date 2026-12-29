@@ -87,7 +87,7 @@ export function Hero({ profile }: { profile: ProfileData }) {
         >
           <HeroGallery
             images={gallery}
-            alt={`${profile.fullName} — Full Stack Developer`}
+            alt={`${profile.fullName} — Full-Stack Software Engineer`}
           />
         </motion.div>
       </div>

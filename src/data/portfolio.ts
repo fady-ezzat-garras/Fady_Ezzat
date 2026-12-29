@@ -12,6 +12,10 @@ export const profile = {
   whatsapp: "https://wa.me/201273251511",
   linkedin: "https://www.linkedin.com/in/fady-ezzat-garras/",
   github: "https://github.com/fady-ezzat-garras",
+  mostaql: "https://mostaql.com/u/FadyEzzat_foda",
+  khamsat: "https://khamsat.com/user/fadyezzat321",
+  languages: "Arabic — Native · English — Intermediate (B1)",
+  militaryService: "Completed",
   summary:
     "Full-Stack Software Engineer who designs, builds and ships SaaS products for e-commerce brands in Saudi Arabia and the GCC. Built two live products in the Opex family, both integrated with Salla and Zid: Opex Loyalty, a loyalty and predictive-retention platform, and Opex Engagement (Wahhed), an AI-assisted omnichannel support and marketing workspace for WhatsApp, Instagram, TikTok and X. Strong in React/Next.js, Node.js/Firebase and PHP/Laravel, third-party integrations and Arabic/RTL-first UX, and applies Generative AI to real workflows. Also an External Instructor at ITI and NTI, teaching freelancing: profiles, proposals, pricing, negotiation, and client communication.",
   shortPitch:
@@ -21,12 +25,12 @@ export const profile = {
   education: [
     {
       school: "ITI — Open-Source Track Professional Diploma",
-      detail: "9-Month Professional Diploma · Assiut Branch",
+      detail: "Open Source Applications Development · Assiut Branch",
       period: "10/2024 – 06/2025",
     },
     {
       school: "ITI — Software Development Fundamentals",
-      detail: "3-Month program · Sohag Branch",
+      detail: "Fundamentals Track · 19 May 2024 – 10 Oct 2024 · Sohag Branch",
       period: "05/2024 – 10/2024",
     },
     {
@@ -39,18 +43,18 @@ export const profile = {
 
 export const experience = [
   {
-    company: "Opex Loyalty & Opex Engagement",
-    role: "Full-Stack Software Engineer",
+    company: "Opex",
+    role: "Full-Stack Software Engineer · Full-time contract",
     period: "Dec 2025 – Present",
     location: "Remote · KSA / GCC",
     stack: "React · Next.js · Node.js · Firebase · Salla · Zid · WhatsApp API",
     points: [
-      "Designed and built Opex Loyalty (useopex.com): configurable points/cashback, Bronze/Gold/Platinum tiers, referral leaderboard, and rewards for birthdays, reviews and social follows.",
+      "Built Opex Loyalty (useopex.com): configurable points and cashback, Bronze-to-Platinum tiers, referral leaderboard, and rewards for birthdays, reviews and social follows.",
       "Engineered predictive Smart Campaigns that model each customer's consumption cycle, plus abandoned-cart, win-back, churn-recovery and points-expiry automations.",
-      "Built RFM-style customer segments, merchant tools (import/export, bulk points, audit logs), gamification (wheel-of-fortune, memory cards), and a bilingual embeddable storefront widget.",
+      "Built RFM-style customer segments, merchant tools (import/export, bulk points, audit logs), gamification, and a bilingual embeddable storefront widget.",
       "Integrated Salla, Zid, Shopify, Odoo POS, Mailchimp, Klaviyo, Taqnyat, Twilio and WhatsApp (Meta Cloud API) with 41 SMS, email and WhatsApp notification templates.",
-      "Built Opex Engagement / Wahhed (engagement.useopex.com): unified inbox for WhatsApp, Instagram, TikTok, X, Messenger and Telegram with ticketing and CRM.",
-      "Developed the AI layer — WhatsApp flow chatbot with human handoff, knowledge base (up to 1M characters) powering smart replies — plus visual workflow builder, broadcasts and analytics.",
+      "Built Opex Engagement / Wahhed (engagement.useopex.com), live as وحّد: unified inbox for WhatsApp, Instagram, TikTok, X, Messenger and Telegram with ticketing and CRM.",
+      "Developed the AI layer — WhatsApp flow chatbot with human handoff, knowledge base smart replies — plus visual workflow builder, broadcasts and analytics.",
     ],
   },
   {
@@ -62,17 +66,18 @@ export const experience = [
     points: [
       "Delivered 5 custom Salla store themes and a multi-vendor WooCommerce/WordPress marketplace from design to launch.",
       "Rated 5.0/5 in every Mostaql review category with 100% project completion and repeat business from the same client.",
+      "Client profiles: mostaql.com/u/FadyEzzat_foda and khamsat.com/user/fadyezzat321.",
       "Focused on conversion-ready storefronts, RTL support, and merchant-facing customization for GCC e-commerce.",
     ],
   },
   {
-    company: "External Instructor – ITI & NTI",
-    role: "Information Technology Institute & National Telecommunication Institute",
-    period: "Present",
+    company: "Information Technology Institute & National Telecommunication Institute",
+    role: "External Instructor",
+    period: "Oct 2025 – Present",
     location: "Egypt",
     stack: "Freelancing · Profiles · Proposals · Pricing · Negotiation · Client communication",
     points: [
-      "Train and mentor aspiring freelancers on the full client cycle at the Information Technology Institute (ITI) and National Telecommunication Institute (NTI).",
+      "Currently teaching at both the Information Technology Institute (ITI) and the National Telecommunication Institute (NTI).",
       "Teach freelancing profiles on Mostaql, Khamsat, Upwork and Fiverr, plus proposals, pricing, negotiation, and client communication.",
     ],
   },
@@ -81,22 +86,74 @@ export const experience = [
 export const projects = [
   {
     title: "Opex Loyalty",
-    period: "2025",
+    period: "2025 – Present",
     stack: ["React", "Next.js", "Node.js", "Firebase", "Salla", "Zid", "Shopify"],
     description:
-      "Loyalty and predictive-retention SaaS for GCC e-commerce. Points/cashback engine, tiers, referral leaderboard, RFM segments, Smart Campaigns, 41 notification templates, and a bilingual embeddable storefront widget — integrated with Salla, Zid, Shopify and more.",
+      "Loyalty and predictive-retention SaaS for GCC e-commerce. Points and cashback engine, tiers, referral leaderboard, RFM segments, Smart Campaigns, 41 notification templates, and a bilingual embeddable storefront widget — integrated with Salla, Zid, Shopify and more.",
     href: "https://useopex.com/",
     links: [
       { label: "Live", href: "https://useopex.com/" },
-      { label: "Merchant Dashboard", href: "https://dashboard.useopex.com/" },
+      { label: "Merchant Login", href: "https://dashboard.useopex.com/login" },
+    ],
+    screenshots: [
+      {
+        src: "/projects/opex/tiers.png",
+        alt: "Opex Loyalty customer tiers with Bronze, Gold, and Platinum levels",
+        caption: "Customer tiers",
+      },
+      {
+        src: "/projects/opex/cashback.png",
+        alt: "Opex Loyalty cashback and points settings",
+        caption: "Cashback and points",
+      },
+      {
+        src: "/projects/opex/integrations.png",
+        alt: "Opex Loyalty integrations for Salla, Zid, Shopify, Klaviyo, Mailchimp, Odoo POS, WhatsApp, and Taqnyat",
+        caption: "Integrations",
+      },
+      {
+        src: "/projects/opex/widget.png",
+        alt: "Opex Loyalty storefront widget content editor with live preview",
+        caption: "Storefront widget",
+      },
+      {
+        src: "/projects/opex/widget-interface.png",
+        alt: "Opex Loyalty widget interface, colors, and preview",
+        caption: "Widget interface",
+      },
+      {
+        src: "/projects/opex/automation.png",
+        alt: "Opex Loyalty automation rules and campaign report",
+        caption: "Automations",
+      },
+      {
+        src: "/projects/opex/games.png",
+        alt: "Opex Loyalty gamification settings for storefront games",
+        caption: "Games",
+      },
+      {
+        src: "/projects/opex/notifications.png",
+        alt: "Opex Loyalty SMS and WhatsApp notification templates",
+        caption: "Notification templates",
+      },
+      {
+        src: "/projects/opex/rewards.png",
+        alt: "Opex Loyalty customer reward rules and point values",
+        caption: "Customer rewards",
+      },
+      {
+        src: "/projects/opex/dashboard.png",
+        alt: "Opex Loyalty merchant control panel with loyalty metrics and setup checklist",
+        caption: "Control panel",
+      },
     ],
   },
   {
     title: "Opex Engagement (Wahhed)",
-    period: "2025",
+    period: "2025 – Present",
     stack: ["React", "Next.js", "AI", "WhatsApp", "Salla", "Zid"],
     description:
-      "AI-assisted omnichannel support and marketing workspace. Unified inbox across WhatsApp, Instagram, TikTok, X, Messenger and Telegram; knowledge-base smart replies; visual workflow builder; broadcasts; Salla/Zid sync; analytics and team roles.",
+      "AI-assisted omnichannel support and marketing workspace, live as Wahhed / وحّد. Unified inbox across WhatsApp, Instagram, TikTok, X, Messenger and Telegram; knowledge-base smart replies; visual workflow builder; broadcasts; Salla/Zid sync; analytics and team roles.",
     href: "https://engagement.useopex.com/",
     links: [{ label: "Live", href: "https://engagement.useopex.com/" }],
   },
@@ -115,15 +172,15 @@ export const projects = [
     stack: ["Salla", "Twig", "Tailwind CSS", "RTL", "SEO"],
     description:
       "Modular multipurpose Salla theme codebase powering industry editions (Fashion & Apparel, Gaming & Digital Cards). Optimized for speed, SEO and mobile-first RTL for GCC merchants.",
-    href: "https://salla.design/dev-sazzjmvvlphoa5yi?utm_source=dashboard&identifier=773033357",
+    href: "https://demostore.salla.sa/dev-ps2watjldoasfobh/",
     links: [
       {
         label: "Fashion Demo",
-        href: "https://salla.design/dev-sazzjmvvlphoa5yi?utm_source=dashboard&identifier=773033357",
+        href: "https://demostore.salla.sa/dev-ps2watjldoasfobh/",
       },
       {
         label: "Gaming Demo",
-        href: "https://demostore.salla.sa/dev-ps2watjldoasfobh/?expires=1775283780&identifier=497626944&signature=515be3410a3aa219d74f57051e8df5b2413b18298df985d399f5e1dbad94bac4",
+        href: "https://demostore.salla.sa/dev-sazzjmvvlphoa5yi/",
       },
     ],
   },
@@ -132,7 +189,7 @@ export const projects = [
     period: "2025",
     stack: ["React", "Node.js", "MongoDB", "Socket.IO", "OpenAI", "Stripe"],
     description:
-      "Top front-end contributor (99 commits) on an AI-enabled gold-shop marketplace: shop, product, booking and admin pages, OpenAI product descriptions, chat UI, role-based access, Stripe activation and Arabic localization.",
+      "Team project. Top front-end contributor (99 commits) on an AI-enabled gold-shop marketplace: shop, product, booking and admin pages, OpenAI product descriptions, chat UI, role-based access, Stripe activation and Arabic localization. Backend work was shared across the team.",
     href: "https://gold-frontend-pi.vercel.app/",
     links: [
       { label: "Live Demo", href: "https://gold-frontend-pi.vercel.app/" },
@@ -157,9 +214,12 @@ export const skillGroups = [
       "React",
       "Next.js",
       "Angular",
+      "HTML5 / CSS3",
       "Tailwind CSS",
       "shadcn/ui",
+      "React Hook Form / Zod",
       "i18next (Arabic/RTL)",
+      "Vite",
     ],
   },
   {
@@ -172,13 +232,14 @@ export const skillGroups = [
       "Firebase (Firestore, Auth, Functions)",
       "Socket.IO",
       "REST APIs",
+      "JWT & Google OAuth",
       "OpenAI API",
       "Stripe",
     ],
   },
   {
     title: "Databases",
-    items: ["MongoDB", "MySQL", "SQL", "Firebase Realtime DB"],
+    items: ["MongoDB", "MySQL", "Firebase Realtime DB"],
   },
   {
     title: "E-commerce & SaaS",

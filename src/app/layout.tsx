@@ -16,8 +16,25 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "Personal portfolio website.",
+  metadataBase: new URL("https://fady-ezzat.vercel.app"),
+  title: "Fady Ezzat Garras Wassef | Full-Stack Software Engineer",
+  description:
+    "I build SaaS and e-commerce products end-to-end — loyalty, predictive retention, and AI engagement merchants actually use.",
+  openGraph: {
+    title: "Fady Ezzat Garras Wassef | Full-Stack Software Engineer",
+    description:
+      "I build SaaS and e-commerce products end-to-end — loyalty, predictive retention, and AI engagement merchants actually use.",
+    url: "https://fady-ezzat.vercel.app",
+    type: "website",
+    images: [{ url: "/profile.jpeg", alt: "Fady Ezzat Garras Wassef" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Fady Ezzat Garras Wassef | Full-Stack Software Engineer",
+    description:
+      "I build SaaS and e-commerce products end-to-end — loyalty, predictive retention, and AI engagement merchants actually use.",
+    images: ["/profile.jpeg"],
+  },
 };
 
 const themeInitScript = `

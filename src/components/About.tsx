@@ -29,6 +29,21 @@ export function About({ profile }: { profile: ProfileData }) {
             </Reveal>
           ))}
         </div>
+
+        <div className="mt-10 grid gap-8 border-t border-[var(--line)] pt-10 md:grid-cols-2">
+          <Reveal>
+            <p className="eyebrow text-[0.7rem] text-gold">Languages</p>
+            <p className="mt-3 text-[0.98rem] leading-[1.7] text-ink-muted">
+              {profile.languages}
+            </p>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <p className="eyebrow text-[0.7rem] text-gold">Military Service</p>
+            <p className="mt-3 text-[0.98rem] leading-[1.7] text-ink-muted">
+              {profile.militaryService}
+            </p>
+          </Reveal>
+        </div>
       </div>
     </section>
   );
