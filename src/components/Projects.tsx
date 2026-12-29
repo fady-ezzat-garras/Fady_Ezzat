@@ -33,16 +33,16 @@ export function Projects({ items }: { items: ProjectItem[] }) {
           description="Live SaaS products, e-commerce themes, and AI-assisted platforms shipped for real merchants and learners."
         />
 
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid min-w-0 gap-5 md:grid-cols-2 xl:grid-cols-3">
           {items.map((project, index) => {
             const featured = Boolean(project.screenshots?.length);
             return (
               <Reveal
                 key={project.title}
                 delay={Math.min(index * 0.06, 0.24)}
-                className={featured ? "md:col-span-2 xl:col-span-3" : undefined}
+                className={`min-w-0 ${featured ? "md:col-span-2 xl:col-span-3" : ""}`}
               >
-                <article className="surface-card group block h-full p-6 hover:-translate-y-1">
+                <article className="surface-card group block h-full min-w-0 p-4 hover:-translate-y-1 sm:p-6">
                   <ProjectBody project={project} />
                 </article>
               </Reveal>
@@ -59,11 +59,11 @@ function ProjectBody({ project }: { project: ProjectItem }) {
 
   return (
     <>
-      <div className="flex items-start justify-between gap-3">
-        <h3 className="font-display text-[1.25rem] font-bold leading-snug text-navy-deep transition group-hover:text-accent-strong md:text-[1.35rem]">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <h3 className="min-w-0 font-display text-[1.2rem] font-bold leading-snug text-navy-deep transition group-hover:text-accent-strong sm:text-[1.25rem] md:text-[1.35rem]">
           {project.title}
         </h3>
-        <span className="shrink-0 pt-1 text-xs font-medium text-ink-muted">
+        <span className="shrink-0 text-xs font-medium text-ink-muted">
           {project.period}
         </span>
       </div>
@@ -107,15 +107,18 @@ function ProjectBody({ project }: { project: ProjectItem }) {
 
 function ProjectFeatures({ groups }: { groups: ProjectFeatureGroup[] }) {
   return (
-    <div className="mt-5 grid gap-4 md:grid-cols-2">
+    <div className="mt-5 grid min-w-0 gap-3 sm:grid-cols-2 sm:gap-4">
       {groups.map((group) => (
-        <div key={group.title} className="rounded-xl border border-line bg-bg-soft/70 p-4">
+        <div
+          key={group.title}
+          className="min-w-0 rounded-xl border border-line bg-bg-soft/70 p-3 sm:p-4"
+        >
           <p className="text-sm font-semibold text-navy-deep">{group.title}</p>
           <ul className="mt-2 space-y-1.5">
             {group.items.map((item) => (
               <li
                 key={item}
-                className="relative pl-4 text-sm leading-6 text-ink-muted before:absolute before:left-0 before:top-[0.65em] before:h-1 before:w-1 before:rounded-full before:bg-sky"
+                className="relative break-words pl-4 text-sm leading-6 text-ink-muted before:absolute before:left-0 before:top-[0.65em] before:h-1 before:w-1 before:rounded-full before:bg-sky"
               >
                 {item}
               </li>
@@ -152,11 +155,11 @@ function ProjectGallery({ screenshots }: { screenshots: ProjectScreenshot[] }) {
   if (!current) return null;
 
   return (
-    <div className="mt-5">
+    <div className="mt-5 min-w-0 max-w-full">
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="block w-full overflow-hidden rounded-xl border border-line bg-bg-soft text-left"
+        className="block w-full max-w-full overflow-hidden rounded-xl border border-line bg-bg-soft text-left"
         aria-label={`Open screenshot: ${current.caption}`}
       >
         <Image
@@ -166,12 +169,12 @@ function ProjectGallery({ screenshots }: { screenshots: ProjectScreenshot[] }) {
           width={1856}
           height={932}
           unoptimized
-          className="h-auto w-full"
+          className="h-auto w-full max-w-full"
           sizes="(max-width: 1120px) 100vw, 1120px"
         />
       </button>
       <p className="mt-2 text-sm font-medium text-ink-muted">{current.caption}</p>
-      <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+      <div className="mt-3 flex max-w-full gap-2 overflow-x-auto pb-1">
         {screenshots.map((shot, index) => (
           <button
             key={shot.src}
@@ -214,7 +217,7 @@ function ProjectGallery({ screenshots }: { screenshots: ProjectScreenshot[] }) {
               width={1856}
               height={932}
               unoptimized
-              className="h-auto w-full rounded-xl"
+              className="h-auto w-full max-w-full rounded-xl"
               sizes="100vw"
             />
             <div className="mt-3 flex items-center justify-between gap-3 text-sm text-white">
