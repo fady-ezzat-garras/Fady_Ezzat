@@ -33,8 +33,8 @@ Personal portfolio for Fady Ezzat, a Full-Stack Software Engineer based in Assiu
 ### Install
 
 ```bash
-git clone https://github.com/fady-ezzat-garras/Fady_Ezzat.git
-cd Fady_Ezzat
+git clone https://github.com/fady-ezzat-garras/fady-ezzat-portfolio.git
+cd fady-ezzat-portfolio
 npm install
 ```
 

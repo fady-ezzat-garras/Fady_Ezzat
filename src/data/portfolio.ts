@@ -40,7 +40,7 @@ export const profile = {
 export const experience = [
   {
     company: "Opex Loyalty & Opex Engagement",
-    role: "Full-Stack Software Engineer",
+    role: "Full-Stack Software Engineer · Full-time contract",
     period: "Dec 2025 – Present",
     location: "Remote · KSA / GCC",
     stack: "React · Next.js · Node.js · Firebase · Salla · Zid · WhatsApp API",
